@@ -40,7 +40,7 @@
       max-width: 500px;
       display: flex;
       justify-content: center;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
     }
 
     .logo-wrap img {
@@ -50,6 +50,22 @@
       height: auto;
       max-height: 126px;
       object-fit: contain;
+    }
+
+    .ad-slot {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 0;
+      min-height: 60px;
+      overflow: hidden;
+    }
+
+    .ad-slot iframe {
+      max-width: 100%;
+      border: 0;
     }
 
     .download-box {
@@ -190,7 +206,7 @@
 
     @media (max-width: 420px) {
       body { padding: 14px 12px 40px; }
-      .logo-wrap { margin-bottom: 16px; }
+      .logo-wrap { margin-bottom: 12px; }
       .download-box { padding: 16px 14px; gap: 11px; border-radius: 14px; }
       .file-icon { width: 46px; height: 46px; border-radius: 12px; }
       .file-icon img { width: 27px; height: 27px; }
@@ -206,6 +222,12 @@
     <img src="../logo.png" alt="الشعار">
   </div>
 
+  <!-- بانر تحت الشعار -->
+  <div class="ad-slot">
+    <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/baf56d82c9fcb56275263eb2d37e5012"></script>
+    <div id="container-baf56d82c9fcb56275263eb2d37e5012"></div>
+  </div>
+
   <div class="download-box" id="downloadBox" role="button" tabindex="0" aria-label="تحميل الملف">
     <div class="file-icon">
       <img src="../file.ico" alt="أيقونة الملف">
@@ -215,6 +237,20 @@
       <div class="file-name" id="fileName">جارٍ التحقق…</div>
       <div class="download-hint">سيتم فتح رابط التحميل في تبويب جديد</div>
     </div>
+  </div>
+
+  <!-- بانر بين الزر والمشاركة -->
+  <div class="ad-slot">
+    <script>
+      atOptions = {
+        'key' : 'f6e0f96bba6f98a9718b237740c07b02',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/f6e0f96bba6f98a9718b237740c07b02"></script>
   </div>
 
   <button class="share-btn" id="shareBtn" type="button" aria-label="مشاركة الرابط">
@@ -228,6 +264,20 @@
     </svg>
     <span>مشاركة الرابط</span>
   </button>
+
+  <!-- بانر تحت زر المشاركة -->
+  <div class="ad-slot">
+    <script>
+      atOptions = {
+        'key' : 'f6e0f96bba6f98a9718b237740c07b02',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bicea.org/22/f6e0f96bba6f98a9718b237740c07b02"></script>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -243,7 +293,7 @@
     var params    = new URLSearchParams(window.location.search);
     var paramFile = params.get('f');
     var paramLink = params.get('l');
-    var paramId   = params.get('i');
+    var paramId   = params.get('i') || params.get('id');
 
     function getCurrentPageName() {
       var raw = window.location.pathname.split('/').pop() || '';
@@ -292,6 +342,14 @@
           return mp === p || mf === p;
         });
         if (byPage) return byPage;
+
+        var digits = p.replace(/\.[^.]+$/, '').replace(/\D+/g, '');
+        if (digits) {
+          var byDigits = mods.find(function (m) {
+            return m && String(m.id) === digits;
+          });
+          if (byDigits) return byDigits;
+        }
       }
 
       return null;
@@ -308,8 +366,8 @@
     }
 
     function setFileName(name) {
-      fileNameEl.textContent = name;
-      document.title = name + ' — تحميل';
+      fileNameEl.textContent = name || '';
+      document.title = name ? (name + ' — تحميل') : 'تحميل الملف';
     }
 
     var toastTimer = null;
@@ -353,7 +411,7 @@
 
       window.open(downloadUrl, '_blank', 'noopener,noreferrer');
 
-      window.location.href = 'https://www.google.com';
+      window.location.href = 'https://asiafilm.org/4/01eb6532f18d9a8af8693bc62e6a53fe';
     }
 
     downloadBox.addEventListener('click', handleDownload);
@@ -402,5 +460,9 @@
     init();
   })();
   </script>
+
+  <script src="https://cdn.counter.dev/script.js" data-id="007392ae-8051-4d2e-854a-549f1b6652d7" data-utcoffset="0"></script>
+  <script data-cfasync="false" src="https://afders.org/1/4a748f7fe5c63fa1e378c89fcda077ee"></script>
+  <script data-cfasync="false" src="https://bicea.org/14/d96c00c4b7c9970c7d0114e414a31a75"></script>
 </body>
 </html>
