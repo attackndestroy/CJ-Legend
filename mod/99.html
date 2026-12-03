@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -68,6 +69,7 @@
       border: 0;
     }
 
+    /* صندوق تحميل المود */
     .download-box {
       width: 100%;
       max-width: 500px;
@@ -143,6 +145,86 @@
       margin-top: 8px;
     }
 
+    /* النص أسفل زر تحميل المود */
+    .video-reminder {
+      width: 100%;
+      max-width: 500px;
+      color: #000;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+      margin: 12px 0 4px;
+    }
+
+    /* أزرار البرامج */
+    .tools-list {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 14px;
+    }
+
+    .tool-btn {
+      width: 100%;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 9px 14px;
+      border: 2px solid;
+      border-radius: 14px;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      text-align: right;
+      transition: none;
+      outline: none;
+    }
+
+    .tool-btn img {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      object-fit: contain;
+      border-radius: 9px;
+    }
+
+    .tool-btn:active {
+      opacity: 0.9;
+    }
+
+    /* GTA SA - أسود */
+    .gta-btn {
+      background: #808080;
+      color: #fff;
+      border-color: #000;
+    }
+
+    /* ZArchiver - أخضر */
+    .zarchiver-btn {
+      background: #e8f5e9;
+      color: #16833b;
+      border-color: #16833b;
+    }
+
+    /* GTA IMG Tool - أبيض */
+    .imgtool-btn {
+      background: #fff;
+      color: #222;
+      border-color: #ccc;
+    }
+
+    /* TXD Tool - أزرق فاتح */
+    .txd-btn {
+      background: #dff4ff;
+      color: #087eae;
+      border-color: #55c5f2;
+    }
+
+    /* زر المشاركة */
     .share-btn {
       width: 100%;
       max-width: 500px;
@@ -161,7 +243,7 @@
       font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
-      transition: background-color 0.12s ease, transform 0.12s ease;
+      transition: none;
       outline: none;
       -webkit-appearance: none;
       appearance: none;
@@ -169,13 +251,37 @@
 
     .share-btn:active {
       background: #ffe9e9;
-      transform: scale(0.985);
     }
 
     .share-btn svg {
       width: 20px;
       height: 20px;
       flex: 0 0 auto;
+    }
+
+    /* الفيديو */
+    .video-section {
+      width: 100%;
+      max-width: 500px;
+      margin-top: 25px;
+    }
+
+    .video-title {
+      color: #222;
+      font-size: 17px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .video-player {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 14px;
+      border: 1px solid #ddd;
+      object-fit: contain;
     }
 
     .toast {
@@ -205,13 +311,51 @@
     }
 
     @media (max-width: 420px) {
-      body { padding: 14px 12px 40px; }
-      .logo-wrap { margin-bottom: 12px; }
-      .download-box { padding: 16px 14px; gap: 11px; border-radius: 14px; }
-      .file-icon { width: 46px; height: 46px; border-radius: 12px; }
-      .file-icon img { width: 27px; height: 27px; }
-      .file-name { font-size: 15px; }
-      .share-btn { font-size: 15px; padding: 12px 16px; }
+      body {
+        padding: 14px 12px 40px;
+      }
+
+      .logo-wrap {
+        margin-bottom: 12px;
+      }
+
+      .download-box {
+        padding: 16px 14px;
+        gap: 11px;
+        border-radius: 14px;
+      }
+
+      .file-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+      }
+
+      .file-icon img {
+        width: 27px;
+        height: 27px;
+      }
+
+      .file-name {
+        font-size: 15px;
+      }
+
+      .tool-btn {
+        min-height: 62px;
+        font-size: 14px;
+        padding: 8px 11px;
+      }
+
+      .tool-btn img {
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
+      }
+
+      .share-btn {
+        font-size: 15px;
+        padding: 12px 16px;
+      }
     }
   </style>
 </head>
@@ -222,16 +366,18 @@
     <img src="../logo.png" alt="الشعار">
   </div>
 
-  <!-- بانر تحت الشعار -->
+  <!-- الإعلان الأول -->
   <div class="ad-slot">
     <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/baf56d82c9fcb56275263eb2d37e5012"></script>
     <div id="container-baf56d82c9fcb56275263eb2d37e5012"></div>
   </div>
 
+  <!-- صندوق تحميل المود -->
   <div class="download-box" id="downloadBox" role="button" tabindex="0" aria-label="تحميل الملف">
     <div class="file-icon">
       <img src="../file.ico" alt="أيقونة الملف">
     </div>
+
     <div class="file-meta">
       <div class="file-label">اضغط هنا للتحميل</div>
       <div class="file-name" id="fileName">جارٍ التحقق…</div>
@@ -239,7 +385,12 @@
     </div>
   </div>
 
-  <!-- بانر بين الزر والمشاركة -->
+  <!-- تنبيه الفيديو -->
+  <div class="video-reminder">
+    شاهد طريقة تخطي الاعلانات في اسفل الصفحة
+  </div>
+
+  <!-- الإعلان الثاني -->
   <div class="ad-slot">
     <script>
       atOptions = {
@@ -253,6 +404,32 @@
     <script data-cfasync="false" src="https://bicea.org/22/f6e0f96bba6f98a9718b237740c07b02"></script>
   </div>
 
+  <!-- أزرار تحميل البرامج -->
+  <div class="tools-list">
+
+    <a class="tool-btn gta-btn" href="../mc.html">
+      <img src="../mc.png" alt="GTA SA">
+      <span>تحميل لعبة GTA SA</span>
+    </a>
+
+    <a class="tool-btn zarchiver-btn" href="../mi.html">
+      <img src="../mi.png" alt="ZArchiver">
+      <span>تحميل برنامج ZArchiver</span>
+    </a>
+
+    <a class="tool-btn imgtool-btn" href="../gi.html">
+      <img src="../gi.png" alt="GTA IMG Tool">
+      <span>تحميل برنامج GTA IMG Tool</span>
+    </a>
+
+    <a class="tool-btn txd-btn" href="../tt.html">
+      <img src="../tt.png" alt="TXD Tool">
+      <span>تحميل TXD Tool</span>
+    </a>
+
+  </div>
+
+  <!-- زر المشاركة -->
   <button class="share-btn" id="shareBtn" type="button" aria-label="مشاركة الرابط">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -265,7 +442,7 @@
     <span>مشاركة الرابط</span>
   </button>
 
-  <!-- بانر تحت زر المشاركة -->
+  <!-- الإعلان الأخير -->
   <div class="ad-slot">
     <script>
       atOptions = {
@@ -279,21 +456,38 @@
     <script data-cfasync="false" src="https://bicea.org/22/f6e0f96bba6f98a9718b237740c07b02"></script>
   </div>
 
+  <!-- فيديو شرح تخطي الإعلانات -->
+  <div class="video-section">
+    <div class="video-title">
+      شاهد طريقة تخطي الاعلانات
+    </div>
+
+    <video
+      class="video-player"
+      controls
+      playsinline
+      preload="metadata"
+    >
+      <source src="/skip.mp4" type="video/mp4">
+      متصفحك لا يدعم تشغيل الفيديو.
+    </video>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
   (function () {
     'use strict';
 
-    var fileNameEl  = document.getElementById('fileName');
+    var fileNameEl = document.getElementById('fileName');
     var downloadBox = document.getElementById('downloadBox');
-    var shareBtn    = document.getElementById('shareBtn');
-    var toastEl     = document.getElementById('toast');
+    var shareBtn = document.getElementById('shareBtn');
+    var toastEl = document.getElementById('toast');
 
-    var params    = new URLSearchParams(window.location.search);
-    var paramFile = params.get('f');
+    var params = new URLSearchParams(window.location.search);
+    var paramName = params.get('n');
     var paramLink = params.get('l');
-    var paramId   = params.get('i') || params.get('id');
+    var paramId = params.get('i');
 
     function getCurrentPageName() {
       var raw = window.location.pathname.split('/').pop() || '';
@@ -303,6 +497,7 @@
         return raw;
       }
     }
+
     var pageName = getCurrentPageName();
 
     function fetchMods() {
@@ -328,25 +523,18 @@
 
       if (id) {
         var byId = mods.find(function (m) {
-          return m && String(m.id) === String(id);
+          return m && String(m.i) === String(id);
         });
         if (byId) return byId;
       }
 
       if (page) {
         var p = page.toLowerCase();
-        var byPage = mods.find(function (m) {
-          if (!m) return false;
-          var mp = m.page ? String(m.page).toLowerCase() : '';
-          var mf = m.file ? String(m.file).toLowerCase() : '';
-          return mp === p || mf === p;
-        });
-        if (byPage) return byPage;
-
         var digits = p.replace(/\.[^.]+$/, '').replace(/\D+/g, '');
+
         if (digits) {
           var byDigits = mods.find(function (m) {
-            return m && String(m.id) === digits;
+            return m && String(m.i) === digits;
           });
           if (byDigits) return byDigits;
         }
@@ -358,7 +546,7 @@
     function deriveNameFromUrl(url) {
       try {
         var clean = url.split('?')[0].split('#')[0];
-        var last  = clean.split('/').pop();
+        var last = clean.split('/').pop();
         return last ? decodeURIComponent(last) : '';
       } catch (e) {
         return '';
@@ -371,10 +559,13 @@
     }
 
     var toastTimer = null;
+
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add('show');
+
       clearTimeout(toastTimer);
+
       toastTimer = setTimeout(function () {
         toastEl.classList.remove('show');
       }, 2200);
@@ -386,9 +577,10 @@
       fetchMods().then(function (mods) {
         var record = findRecord(mods, paramId, pageName);
 
-        downloadUrl = paramLink || (record && (record.link || record.url)) || '';
+        downloadUrl = paramLink || (record && record.l) || '';
 
-        var fileName = paramFile || (record && (record.file || record.name)) || '';
+        var fileName = paramName || (record && record.n) || '';
+
         if (!fileName) fileName = deriveNameFromUrl(downloadUrl);
         if (!fileName) fileName = 'ملف للتحميل';
 
@@ -425,26 +617,36 @@
     function copyToClipboard(text) {
       if (navigator.clipboard && window.isSecureContext) {
         return navigator.clipboard.writeText(text)
-          .then(function () { return true; })
-          .catch(function () { return legacyCopy(text); });
+          .then(function () {
+            return true;
+          })
+          .catch(function () {
+            return legacyCopy(text);
+          });
       }
+
       return Promise.resolve(legacyCopy(text));
     }
 
     function legacyCopy(text) {
       try {
         var ta = document.createElement('textarea');
+
         ta.value = text;
         ta.setAttribute('readonly', '');
         ta.style.position = 'fixed';
         ta.style.top = '-1000px';
         ta.style.left = '-1000px';
         ta.style.opacity = '0';
+
         document.body.appendChild(ta);
         ta.select();
         ta.setSelectionRange(0, ta.value.length);
+
         var ok = document.execCommand('copy');
+
         document.body.removeChild(ta);
+
         return ok;
       } catch (e) {
         return false;
@@ -458,11 +660,13 @@
     });
 
     init();
+
   })();
   </script>
 
   <script src="https://cdn.counter.dev/script.js" data-id="007392ae-8051-4d2e-854a-549f1b6652d7" data-utcoffset="0"></script>
   <script data-cfasync="false" src="https://afders.org/1/4a748f7fe5c63fa1e378c89fcda077ee"></script>
   <script data-cfasync="false" src="https://bicea.org/14/d96c00c4b7c9970c7d0114e414a31a75"></script>
+
 </body>
 </html>
