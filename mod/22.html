@@ -178,6 +178,58 @@
       flex: 0 0 auto;
     }
 
+    .secondary-actions {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .secondary-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 10px;
+      background: #fff;
+      color: #e53935;
+      border: 1.5px solid #ff5252;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      touch-action: manipulation;
+      transition: background-color 0.12s ease, transform 0.12s ease;
+    }
+
+    .secondary-btn:active {
+      background: #ffe9e9;
+      transform: scale(0.985);
+    }
+
+    .video-link-wrap {
+      width: 100%;
+      max-width: 500px;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .video-link {
+      display: inline-block;
+      color: #e53935;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: underline;
+      padding: 6px 10px;
+    }
+
+    .video-link:active {
+      opacity: 0.7;
+    }
+
     .toast {
       position: fixed;
       bottom: 28px;
@@ -212,6 +264,7 @@
       .file-icon img { width: 27px; height: 27px; }
       .file-name { font-size: 15px; }
       .share-btn { font-size: 15px; padding: 12px 16px; }
+      .secondary-btn { font-size: 13px; padding: 10px 8px; }
     }
   </style>
 </head>
@@ -239,7 +292,7 @@
     </div>
   </div>
 
-  <!-- بانر بين الزر والمشاركة -->
+  <!-- بانر بين صندوق التحميل وزر المشاركة -->
   <div class="ad-slot">
     <script>
       atOptions = {
@@ -265,7 +318,13 @@
     <span>مشاركة الرابط</span>
   </button>
 
-  <!-- بانر تحت زر المشاركة -->
+  <!-- أزرار ثانوية -->
+  <div class="secondary-actions">
+    <a class="secondary-btn" href="../mc.html">تحميل لعبة GTA SA</a>
+    <a class="secondary-btn" href="../mi.html">تحميل برنامج التركيب</a>
+  </div>
+
+  <!-- الإعلان الأخير -->
   <div class="ad-slot">
     <script>
       atOptions = {
@@ -277,6 +336,11 @@
       };
     </script>
     <script data-cfasync="false" src="https://bicea.org/22/f6e0f96bba6f98a9718b237740c07b02"></script>
+  </div>
+
+  <!-- رابط الفيديو تحت الإعلان الأخير -->
+  <div class="video-link-wrap">
+    <a class="video-link" href="../skip.mp4" target="_blank" rel="noopener noreferrer">شاهد طريقة التخطي والتحميل (فيديو)</a>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -291,9 +355,9 @@
     var toastEl     = document.getElementById('toast');
 
     var params    = new URLSearchParams(window.location.search);
-    var paramFile = params.get('f');
-    var paramLink = params.get('l');
-    var paramId   = params.get('i') || params.get('id');
+    var paramName = params.get('n');   // اسم الملف
+    var paramLink = params.get('l');   // رابط التحميل
+    var paramId   = params.get('i');   // معرّف العنصر
 
     function getCurrentPageName() {
       var raw = window.location.pathname.split('/').pop() || '';
@@ -328,25 +392,17 @@
 
       if (id) {
         var byId = mods.find(function (m) {
-          return m && String(m.id) === String(id);
+          return m && String(m.i) === String(id);
         });
         if (byId) return byId;
       }
 
       if (page) {
         var p = page.toLowerCase();
-        var byPage = mods.find(function (m) {
-          if (!m) return false;
-          var mp = m.page ? String(m.page).toLowerCase() : '';
-          var mf = m.file ? String(m.file).toLowerCase() : '';
-          return mp === p || mf === p;
-        });
-        if (byPage) return byPage;
-
         var digits = p.replace(/\.[^.]+$/, '').replace(/\D+/g, '');
         if (digits) {
           var byDigits = mods.find(function (m) {
-            return m && String(m.id) === digits;
+            return m && String(m.i) === digits;
           });
           if (byDigits) return byDigits;
         }
@@ -386,9 +442,9 @@
       fetchMods().then(function (mods) {
         var record = findRecord(mods, paramId, pageName);
 
-        downloadUrl = paramLink || (record && (record.link || record.url)) || '';
+        downloadUrl = paramLink || (record && record.l) || '';
 
-        var fileName = paramFile || (record && (record.file || record.name)) || '';
+        var fileName = paramName || (record && record.n) || '';
         if (!fileName) fileName = deriveNameFromUrl(downloadUrl);
         if (!fileName) fileName = 'ملف للتحميل';
 
