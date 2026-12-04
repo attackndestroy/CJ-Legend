@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>لوحة الإدارة — إضافة مود</title>
+  <link rel="icon" href="../fav.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      background: #f2f4f7;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 60px;
+    }
+
+    .container { width: 100%; max-width: 520px; }
+
+    /* ================= شاشة كلمة المرور ================= */
+    .gate {
+      width: 100%;
+      max-width: 420px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+    }
+
+    .gate-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      width: 100%;
+      text-align: center;
+    }
+
+    .gate-icon {
+      font-size: 46px;
+      margin-bottom: 10px;
+    }
+
+    .gate-card h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .gate-card p {
+      margin: 0 0 20px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .gate-card input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #d1d5db;
+      font-family: inherit;
+      font-size: 15px;
+      text-align: center;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .gate-card input:focus { border-color: #ff5252; }
+
+    .gate-card button {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(180deg, #ff6b6b 0%, #ff5252 100%);
+      border: none;
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease;
+    }
+
+    .gate-card button:active { transform: scale(0.98); }
+
+    .error {
+      color: #e53935;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    /* ================= لوحة الإدارة ================= */
+    .admin { width: 100%; display: flex; justify-content: center; }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding: 0 4px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .logout-btn {
+      background: #fff;
+      border: 1.5px solid #d1d5db;
+      color: #666;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .logout-btn:active { background: #f3f4f6; }
+
+    /* ================= الإحصائيات ================= */
+    .stats {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      flex: 1;
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      color: #666;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: #e53935;
+    }
+
+    /* ================= البطاقات ================= */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 18px;
+      box-shadow: 0 6px 22px rgba(0,0,0,0.06);
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 16px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .card-header h2 { margin: 0; }
+
+    .form-group { margin-bottom: 14px; }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #444;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #d1d5db;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease;
+      background: #fff;
+    }
+
+    .form-group input:focus { border-color: #ff5252; }
+
+    .form-group input[readonly] {
+      background: #f9fafb;
+      color: #e53935;
+      font-weight: 800;
+      text-align: center;
+      cursor: default;
+    }
+
+    /* ================= الأزرار ================= */
+    .primary-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(180deg, #ff6b6b 0%, #ff5252 100%);
+      border: none;
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      border-radius: 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+      box-shadow: 0 6px 16px rgba(255,82,82,0.32);
+    }
+
+    .primary-btn:active { transform: scale(0.985); }
+    .primary-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 13px;
+      background: #fff;
+      border: 1.5px solid #ff5252;
+      color: #e53935;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.12s ease;
+    }
+
+    .secondary-btn:active { background: #ffe9e9; }
+
+    .danger-btn {
+      background: #fee2e2;
+      border: 1.5px solid #ef4444;
+      color: #dc2626;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .danger-btn:active { background: #fecaca; }
+
+    /* ================= نجاح النشر ================= */
+    .success-card {
+      border: 2px solid #16a34a;
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+      text-align: center;
+    }
+
+    .success-icon {
+      font-size: 48px;
+      margin-bottom: 6px;
+    }
+
+    .success-card h2 {
+      color: #15803d;
+      margin-bottom: 6px;
+    }
+
+    .success-card .published-id {
+      font-size: 15px;
+      color: #444;
+      margin: 0 0 16px;
+    }
+
+    .success-card .published-id strong {
+      color: #e53935;
+      font-size: 17px;
+    }
+
+    .share-text {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px solid #d1d5db;
+      font-family: 'Cairo', monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      resize: vertical;
+      background: #fff;
+      color: #333;
+      margin-bottom: 12px;
+      text-align: right;
+      direction: rtl;
+    }
+
+    /* ================= قائمة المودات ================= */
+    .mods-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .mod-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+    }
+
+    .mod-item-info { flex: 1; min-width: 0; }
+
+    .mod-item-id {
+      display: inline-block;
+      background: #e53935;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .mod-item-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #111;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mod-item-link {
+      font-size: 11.5px;
+      color: #6b7280;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mod-item-del {
+      flex: 0 0 auto;
+      background: #fee2e2;
+      border: none;
+      color: #dc2626;
+      font-size: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mod-item-del:active { background: #fecaca; }
+
+    .empty {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 13px;
+      padding: 12px 0;
+      margin: 0;
+    }
+
+    /* ================= تصدير JSON ================= */
+    .export-actions {
+      display: flex;
+      gap: 10px;
+      flex-direction: column;
+    }
+
+    .hint {
+      font-size: 12.5px;
+      color: #6b7280;
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+
+    /* ================= توست ================= */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translate(-50%, 18px);
+      background: #1f2937;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+      max-width: 90vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 420px) {
+      .stat-value { font-size: 18px; }
+      .card { padding: 18px 14px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== شاشة كلمة المرور ==================== -->
+  <div id="gate" class="gate">
+    <div class="gate-card">
+      <div class="gate-icon">🔒</div>
+      <h1>لوحة الإدارة</h1>
+      <p>أدخل كلمة المرور للدخول</p>
+      <input type="password" id="passwordInput" placeholder="كلمة المرور" autocomplete="current-password" autofocus>
+      <button id="loginBtn" type="button">دخول</button>
+      <div id="loginError" class="error" style="display:none">❌ كلمة المرور خاطئة</div>
+    </div>
+  </div>
+
+  <!-- ==================== لوحة الإدارة ==================== -->
+  <div id="admin" class="admin" style="display:none">
+    <div class="container">
+
+      <div class="header">
+        <h1>لوحة الإدارة</h1>
+        <button id="logoutBtn" class="logout-btn" type="button">خروج</button>
+      </div>
+
+      <!-- الإحصائيات -->
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">آخر ID</div>
+          <div class="stat-value" id="lastId">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">المود القادم</div>
+          <div class="stat-value" id="nextIdDisplay">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">الإجمالي</div>
+          <div class="stat-value" id="totalMods">—</div>
+        </div>
+      </div>
+
+      <!-- نموذج النشر -->
+      <div class="card">
+        <h2>➕ نشر مود جديد</h2>
+
+        <div class="form-group">
+          <label>المعرّف (تلقائي)</label>
+          <input type="text" id="newId" readonly>
+        </div>
+
+        <div class="form-group">
+          <label>اسم المود</label>
+          <input type="text" id="newName" placeholder="مثال: مود سيارة لامبورغيني">
+        </div>
+
+        <div class="form-group">
+          <label>رابط التحميل</label>
+          <input type="url" id="newLink" placeholder="https://example.com/file.zip">
+        </div>
+
+        <button id="publishBtn" class="primary-btn" type="button">نشر</button>
+      </div>
+
+      <!-- نجاح + نسخ -->
+      <div id="successCard" class="card success-card" style="display:none">
+        <div class="success-icon">✅</div>
+        <h2>تم النشر بنجاح</h2>
+        <p class="published-id">رقم المود: <strong id="publishedId">—</strong></p>
+        <p class="hint">انسخ النص التالي لمشاركته:</p>
+        <textarea id="shareText" class="share-text" readonly rows="16"></textarea>
+        <button id="copyShareBtn" class="primary-btn" type="button">📋 نسخ النص</button>
+      </div>
+
+      <!-- قائمة المودات المحلية -->
+      <div class="card">
+        <div class="card-header">
+          <h2>📦 المودات المضافة محلياً</h2>
+          <button id="clearBtn" class="danger-btn" type="button" style="display:none">مسح الكل</button>
+        </div>
+        <div id="modsList" class="mods-list">
+          <p class="empty">لا توجد مودات مضافة محلياً بعد.</p>
+        </div>
+      </div>
+
+      <!-- تصدير JSON -->
+      <div class="card">
+        <h2>💾 تصدير mods.json</h2>
+        <p class="hint">نزّل الملف الجديد وارفعه إلى <code>cj-legend/mod/mods.json</code> في المستودع.</p>
+        <div class="export-actions">
+          <button id="downloadJsonBtn" class="primary-btn" type="button">⬇️ تنزيل mods.json</button>
+          <button id="copyJsonBtn" class="secondary-btn" type="button">📋 نسخ JSON</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ============================================================
+       الإعدادات — يمكنك تغييرها من هنا
+       ============================================================ */
+    var CONFIG = {
+      PASSWORD: 'cjlegend2024',          // ← كلمة مرور لوحة الإدارة
+      AUTH_KEY: 'cj_admin_authenticated', // مفتاح localStorage للمصادقة
+      MODS_KEY: 'cj_pending_mods',       // مفتاح localStorage للمودات المضافة
+      BASE_URL: 'https://cj.attdes.online',
+      MODS_PATHS: ['./mods.json', './mod/mods.json', '../mod/mods.json']
+    };
+
+    /* ============================================================
+       المراجع
+       ============================================================ */
+    var gate = document.getElementById('gate');
+    var admin = document.getElementById('admin');
+    var passwordInput = document.getElementById('passwordInput');
+    var loginBtn = document.getElementById('loginBtn');
+    var loginError = document.getElementById('loginError');
+    var logoutBtn = document.getElementById('logoutBtn');
+    var lastIdEl = document.getElementById('lastId');
+    var nextIdEl = document.getElementById('nextIdDisplay');
+    var totalModsEl = document.getElementById('totalMods');
+    var newIdInput = document.getElementById('newId');
+    var newNameInput = document.getElementById('newName');
+    var newLinkInput = document.getElementById('newLink');
+    var publishBtn = document.getElementById('publishBtn');
+    var successCard = document.getElementById('successCard');
+    var publishedId = document.getElementById('publishedId');
+    var shareText = document.getElementById('shareText');
+    var copyShareBtn = document.getElementById('copyShareBtn');
+    var modsListEl = document.getElementById('modsList');
+    var clearBtn = document.getElementById('clearBtn');
+    var downloadJsonBtn = document.getElementById('downloadJsonBtn');
+    var copyJsonBtn = document.getElementById('copyJsonBtn');
+    var toastEl = document.getElementById('toast');
+
+    /* ============================================================
+       أدوات مساعدة
+       ============================================================ */
+    var toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toastEl.classList.remove('show');
+      }, 2400);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text)
+          .then(function () { return true; })
+          .catch(function () { return legacyCopy(text); });
+      }
+      return Promise.resolve(legacyCopy(text));
+    }
+
+    function legacyCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.left = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+
+    /* ============================================================
+       المصادقة (localStorage — تظهر مرة واحدة فقط)
+       ============================================================ */
+    function isAuthenticated() {
+      try { return localStorage.getItem(CONFIG.AUTH_KEY) === 'ok'; }
+      catch (e) { return false; }
+    }
+
+    function setAuthenticated() {
+      try { localStorage.setItem(CONFIG.AUTH_KEY, 'ok'); }
+      catch (e) { console.warn('localStorage غير متاح'); }
+    }
+
+    function clearAuthentication() {
+      try { localStorage.removeItem(CONFIG.AUTH_KEY); }
+      catch (e) {}
+    }
+
+    function tryLogin() {
+      var pw = passwordInput.value;
+      if (pw === CONFIG.PASSWORD) {
+        setAuthenticated();
+        loginError.style.display = 'none';
+        showAdmin();
+      } else {
+        loginError.style.display = 'block';
+        passwordInput.value = '';
+        passwordInput.focus();
+      }
+    }
+
+    function showAdmin() {
+      gate.style.display = 'none';
+      admin.style.display = 'flex';
+      loadMods();
+    }
+
+    loginBtn.addEventListener('click', tryLogin);
+    passwordInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') tryLogin();
+    });
+
+    logoutBtn.addEventListener('click', function () {
+      clearAuthentication();
+      location.reload();
+    });
+
+    /* ============================================================
+       تحميل المودات (mods.json + localStorage)
+       ============================================================ */
+    var currentMods = [];
+
+    function fetchModsJson() {
+      var i = 0;
+      function attempt() {
+        if (i >= CONFIG.MODS_PATHS.length) return Promise.resolve([]);
+        var path = CONFIG.MODS_PATHS[i++];
+        return fetch(path, { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (Array.isArray(data)) return data;
+            if (data && Array.isArray(data.mods)) return data.mods;
+            if (data && typeof data === 'object') return Object.values(data);
+            return [];
+          })
+          .catch(function () { return attempt(); });
+      }
+      return attempt();
+    }
+
+    function getLocalMods() {
+      try {
+        var raw = localStorage.getItem(CONFIG.MODS_KEY);
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) { return []; }
+    }
+
+    function setLocalMods(arr) {
+      try { localStorage.setItem(CONFIG.MODS_KEY, JSON.stringify(arr)); }
+      catch (e) { console.warn('تعذّر الحفظ في localStorage'); }
+    }
+
+    function loadMods() {
+      var local = getLocalMods();
+      fetchModsJson().then(function (remote) {
+        currentMods = remote.slice();
+        var existingIds = {};
+        currentMods.forEach(function (m) { existingIds[String(m.i)] = true; });
+        local.forEach(function (m) {
+          if (!existingIds[String(m.i)]) {
+            currentMods.push(m);
+            existingIds[String(m.i)] = true;
+          }
+        });
+        render();
+      });
+    }
+
+    function getNextId() {
+      if (currentMods.length === 0) return 1;
+      var max = 0;
+      currentMods.forEach(function (m) {
+        var n = parseInt(m.i, 10);
+        if (!isNaN(n) && n > max) max = n;
+      });
+      return max + 1;
+    }
+
+    /* ============================================================
+       عرض الواجهة
+       ============================================================ */
+    function render() {
+      var nextId = getNextId();
+      var lastId = nextId - 1;
+
+      lastIdEl.textContent = lastId > 0 ? lastId : '—';
+      nextIdEl.textContent = nextId;
+      totalModsEl.textContent = currentMods.length;
+      newIdInput.value = nextId;
+
+      renderLocalMods();
+    }
+
+    function renderLocalMods() {
+      var local = getLocalMods();
+      modsListEl.innerHTML = '';
+
+      if (local.length === 0) {
+        modsListEl.innerHTML = '<p class="empty">لا توجد مودات مضافة محلياً بعد.</p>';
+        clearBtn.style.display = 'none';
+        return;
+      }
+
+      clearBtn.style.display = 'inline-block';
+
+      local.forEach(function (m) {
+        var item = document.createElement('div');
+        item.className = 'mod-item';
+
+        var info = document.createElement('div');
+        info.className = 'mod-item-info';
+
+        var idBadge = document.createElement('span');
+        idBadge.className = 'mod-item-id';
+        idBadge.textContent = 'ID: ' + m.i;
+        info.appendChild(idBadge);
+
+        var nameEl = document.createElement('div');
+        nameEl.className = 'mod-item-name';
+        nameEl.textContent = m.n || '(بدون اسم)';
+        info.appendChild(nameEl);
+
+        var linkEl = document.createElement('div');
+        linkEl.className = 'mod-item-link';
+        linkEl.textContent = m.l || '';
+        info.appendChild(linkEl);
+
+        var del = document.createElement('button');
+        del.className = 'mod-item-del';
+        del.type = 'button';
+        del.textContent = '×';
+        del.title = 'حذف';
+        del.addEventListener('click', function () {
+          deleteLocalMod(m.i);
+        });
+
+        item.appendChild(info);
+        item.appendChild(del);
+        modsListEl.appendChild(item);
+      });
+    }
+
+    function deleteLocalMod(id) {
+      var local = getLocalMods().filter(function (m) {
+        return String(m.i) !== String(id);
+      });
+      setLocalMods(local);
+
+      currentMods = currentMods.filter(function (m) {
+        return String(m.i) !== String(id);
+      });
+
+      render();
+      showToast('تم حذف المود محلياً');
+    }
+
+    /* ============================================================
+       النشر
+       ============================================================ */
+    function publishMod() {
+      var name = newNameInput.value.trim();
+      var link = newLinkInput.value.trim();
+
+      if (!name) {
+        showToast('⚠️ يرجى إدخال اسم المود');
+        newNameInput.focus();
+        return;
+      }
+
+      if (!link) {
+        showToast('⚠️ يرجى إدخال رابط التحميل');
+        newLinkInput.focus();
+        return;
+      }
+
+      if (!/^https?:\/\//i.test(link)) {
+        showToast('⚠️ الرابط يجب أن يبدأ بـ http:// أو https://');
+        newLinkInput.focus();
+        return;
+      }
+
+      var id = String(getNextId());
+      var newMod = { i: id, n: name, l: link };
+
+      // حفظ في localStorage
+      var local = getLocalMods();
+      local.push(newMod);
+      setLocalMods(local);
+
+      // إضافة للمصفوفة الحالية
+      currentMods.push(newMod);
+
+      // مسح النموذج
+      newNameInput.value = '';
+      newLinkInput.value = '';
+
+      // تحديث الواجهة
+      render();
+
+      // إظهار قسم النجاح
+      showSuccess(id);
+
+      showToast('✅ تم نشر المود بنجاح');
+    }
+
+    function showSuccess(id) {
+      publishedId.textContent = id;
+      shareText.value = buildShareText(id);
+      successCard.style.display = 'block';
+      successCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function buildShareText(id) {
+      return [
+        'رابط المود🔗',
+        CONFIG.BASE_URL + '/mod/' + id + '.html',
+        '',
+        'اللعبة🎮',
+        CONFIG.BASE_URL + '/mc.html',
+        '',
+        'تطبيق تركيب الملفات ZArchiver🟩',
+        CONFIG.BASE_URL + '/mi.html',
+        '',
+        'تطبيق تركيب مودات السيارات GTA Img Tool⬜',
+        CONFIG.BASE_URL + '/gi.html',
+        '',
+        'تطبيق تركيب مودات الصور TXD Tool🟦',
+        CONFIG.BASE_URL + '/tt.html'
+      ].join('\n');
+    }
+
+    publishBtn.addEventListener('click', publishMod);
+
+    [newNameInput, newLinkInput].forEach(function (el) {
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') publishMod();
+      });
+    });
+
+    /* ============================================================
+       نسخ النص
+       ============================================================ */
+    copyShareBtn.addEventListener('click', function () {
+      copyText(shareText.value).then(function (ok) {
+        showToast(ok ? '✅ تم نسخ النص!' : '❌ تعذّر النسخ');
+      });
+    });
+
+    /* ============================================================
+       مسح الكل
+       ============================================================ */
+    clearBtn.addEventListener('click', function () {
+      if (!confirm('هل تريد حذف جميع المودات المضافة محلياً؟')) return;
+      setLocalMods([]);
+      currentMods = currentMods.filter(function (m) {
+        var localIds = {};
+        return true; // نحتفظ بكل شيء، لكن سنعيد التحميل
+      });
+      loadMods();
+      showToast('🗑️ تم مسح المودات المحلية');
+    });
+
+    /* ============================================================
+       تصدير JSON
+       ============================================================ */
+    function buildModsJson() {
+      var local = getLocalMods();
+      var localIds = {};
+      local.forEach(function (m) { localIds[String(m.i)] = true; });
+
+      // المودات البعيدة + المحلية
+      var merged = currentMods.slice();
+
+      // ترتيب حسب id تصاعدياً
+      merged.sort(function (a, b) {
+        return (parseInt(a.i, 10) || 0) - (parseInt(b.i, 10) || 0);
+      });
+
+      return JSON.stringify(merged, null, 2);
+    }
+
+    downloadJsonBtn.addEventListener('click', function () {
+      var json = buildModsJson();
+      var blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'mods.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('⬇️ تم تنزيل mods.json');
+    });
+
+    copyJsonBtn.addEventListener('click', function () {
+      copyText(buildModsJson()).then(function (ok) {
+        showToast(ok ? '✅ تم نسخ JSON!' : '❌ تعذّر النسخ');
+      });
+    });
+
+    /* ============================================================
+       بدء التشغيل
+       ============================================================ */
+    if (isAuthenticated()) {
+      showAdmin();
+    } else {
+      gate.style.display = 'flex';
+      setTimeout(function () { passwordInput.focus(); }, 100);
+    }
+
+  })();
+  </script>
+</body>
+</html>
